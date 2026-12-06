@@ -34,13 +34,16 @@ WORKDIR /app
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./package.json
 COPY --from=builder /app/server.js ./server.js
+COPY --from=builder /app/masqr.js ./masqr.js
+COPY --from=builder /app/Checkfailed.html ./Checkfailed.html
+COPY --from=builder /app/placeholder.svg ./placeholder.svg
 COPY --from=builder /app/public ./public
 # 关键：将构建好的 dist 文件夹也复制过来
 COPY --from=builder /app/dist ./dist
 
 # 强制程序在 Koyeb 指定的 2345 端口运行
-ENV PORT=2345
-EXPOSE 2345
+ENV PORT=8080
+EXPOSE 8080
 
 # 最终启动命令
 CMD ["node", "server.js"]
